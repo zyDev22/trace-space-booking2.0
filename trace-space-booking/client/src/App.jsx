@@ -4,7 +4,7 @@ import {
   ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock3, DoorOpen, Download, Filter, LayoutDashboard, Mail, Menu,
   MoreHorizontal, Plus, Search, Settings, ShieldCheck, SlidersHorizontal, Users, X, Building2, Calendar,
   BriefcaseBusiness, Armchair, MapPin, CalendarCheck, Ban, RefreshCw, Send, Sparkles, Wallet,
-  ClipboardList, CircleDollarSign, ExternalLink, LogOut, KeyRound
+  ClipboardList, CircleDollarSign, ExternalLink, LogOut, KeyRound, LockKeyhole
 } from 'lucide-react';
 
 const API = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
