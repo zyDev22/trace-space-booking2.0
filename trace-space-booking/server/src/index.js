@@ -415,4 +415,10 @@ app.use((err, _req, res, _next) => {
   console.error(err);
   res.status(500).json({ error: 'Unexpected server error.' });
 });
-app.listen(PORT, () => console.log(`TRACE Expert City API running at http://localhost:${PORT}`));
+if (process.env.VERCEL) {
+  // Vercel will handle starting the server.
+} else {
+  app.listen(PORT, () => console.log(`TRACE Expert City API running at http://localhost:${PORT}`));
+}
+
+export default app;
