@@ -13,7 +13,12 @@ const TOKEN_SECRET = process.env.TOKEN_SECRET || crypto.randomBytes(32).toString
 if (process.env.TOKEN_SECRET && process.env.TOKEN_SECRET.length < 32) throw new Error('TOKEN_SECRET must be at least 32 characters long.');
 const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(',').map(value => value.trim()).filter(Boolean);
 app.disable('x-powered-by');
-app.use(cors({ origin(origin, callback) { if (!origin || allowedOrigins.includes(origin)) return callback(null, true); return callback(new Error('Origin is not allowed by CORS.')); } }));
+app.use(cors({
+  origin: [
+    'https://trace-space-booking2-0-jvlaqdwz2-devzy24.vercel.app',
+    'http://localhost:5173'
+  ]
+}));
 app.use(express.json({ limit: '1mb' }));
 app.use((_req, res, next) => {
   res.set('X-Content-Type-Options', 'nosniff');
