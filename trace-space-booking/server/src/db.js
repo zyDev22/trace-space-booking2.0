@@ -4,7 +4,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const dataDir = path.resolve(here, '../data');
+const dataDir = process.env.VERCEL
+  ? '/tmp/trace-bookings-data'
+  : path.resolve(here, '../data');
 fs.mkdirSync(dataDir, { recursive: true });
 const db = new Database(path.join(dataDir, 'trace-bookings.sqlite'));
 db.pragma('journal_mode = WAL');
